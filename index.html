@@ -8,17 +8,17 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="x-search" content="A phone-sized cue card for hosting a year-end department banquet. It shows the running order with a live clock, scripts to read aloud, an attendance check where hosts mark who actually came, and numbered raffle prizes ticked off as they are drawn, synced between co-hosts. Dark, large-type layout like a stage prompter.">
 <style>
-:root{--bg:#1a1210;--card2:#2e1f1a;--line:#4a332b;--tx:#f6ece4;--mut:#c9b3a5;--gold:#f2c15f;--red:#e8584a;--ok:#6fcf97}
+:root{--bg:#1a1210;--card2:#2e1f1a;--line:#4a332b;--tx:#f6ece4;--mut:#eadbd0;--gold:#f2c15f;--red:#e8584a;--ok:#6fcf97}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:19px;line-height:1.6}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 header{position:sticky;top:0;z-index:10;background:#1a1210;padding:10px 14px 8px;border-bottom:1px solid var(--line);padding-top:max(10px,env(safe-area-inset-top))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .clock{font-size:30px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
-.now{font-size:15px;color:var(--mut);text-align:right;line-height:1.35}.now b{color:var(--tx);font-size:17px}
-.sync{font-size:13px;color:var(--mut);margin-top:4px}.sync i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);margin-right:5px}.sync.on i{background:var(--ok)}.sync.off i{background:var(--red)}
+.now{font-size:17px;color:var(--mut);text-align:right;line-height:1.35}.now b{color:var(--tx);font-size:17px}
+.sync{font-size:15px;color:var(--mut);margin-top:4px}.sync i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mut);margin-right:5px}.sync.on i{background:var(--ok)}.sync.off i{background:var(--red)}
 nav{display:flex;gap:6px;overflow-x:auto;margin-top:8px;padding-bottom:2px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;font-size:14px;padding:5px 11px;border-radius:99px;background:var(--card2);color:var(--mut);text-decoration:none;border:1px solid var(--line)}
+nav a{flex:0 0 auto;font-size:17px;padding:7px 13px;border-radius:99px;background:var(--card2);color:var(--mut);text-decoration:none;border:1px solid var(--line)}
 nav a.on{background:var(--gold);color:#2a1a0e;border-color:var(--gold);font-weight:700}
 main{padding:12px 12px 90px}
 section{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:0 0 14px;scroll-margin-top:130px}
@@ -28,9 +28,9 @@ h2 .t{font-size:15px;color:var(--gold);font-weight:700;background:#f2c15f1f;padd
 h3{font-size:17px;color:var(--gold);margin:14px 0 4px}
 ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 .say{background:#00000040;border-left:4px solid var(--gold);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:21px;line-height:1.7}
-.say small{display:block;color:var(--mut);font-size:14px;margin-bottom:2px}
+.say small{display:block;color:var(--mut);font-size:16px;margin-bottom:2px}
 .warn{background:#e8584a22;border:1px solid #e8584a88;border-radius:10px;padding:8px 11px;margin:8px 0;font-size:17px}
-.tip{color:var(--mut);font-size:16px}
+.tip{color:var(--mut);font-size:18px;line-height:1.6}
 .who-draw{display:inline-block;background:#f2c15f;color:#2a1a0e;font-weight:800;border-radius:8px;padding:2px 10px;font-size:17px}
 .alert{display:none}.alert.show{display:block}
 .prize{list-style:none;padding:0;margin:8px 0}
@@ -43,20 +43,20 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 .prize li.big .what{color:var(--red)}
 .prize .gone{display:block;font-size:14px;color:var(--red);text-decoration:none}
 .prize li.run{cursor:default;background:#6fcf9718;color:var(--ok);font-size:15px;font-weight:700;justify-content:center}
-.cnt{font-size:15px;color:var(--mut);font-weight:400;margin-left:auto}
+.cnt{font-size:17px;color:var(--mut);font-weight:400;margin-left:auto}
 .att{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
-.att button{font:inherit;font-size:16px;border-radius:10px;padding:7px 10px;min-height:40px;background:#00000030;color:var(--tx);border:1px solid var(--line);cursor:pointer}
-.att button small{color:var(--mut);font-size:12px;margin-left:3px}
+.att button{font:inherit;font-size:19px;border-radius:10px;padding:7px 10px;min-height:40px;background:#00000030;color:var(--tx);border:1px solid var(--line);cursor:pointer}
+.att button small{color:var(--mut);font-size:14px;margin-left:3px}
 .att button.y{border-color:var(--ok);background:#6fcf9726}.att button.y::before{content:"✓ ";color:var(--ok);font-weight:800}
 .att button.n{border-color:var(--red);background:#e8584a33;text-decoration:line-through}.att button.n::before{content:"✗ ";color:var(--red);font-weight:800;text-decoration:none;display:inline-block}
-.legend{font-size:15px;color:var(--mut)}.legend b{color:var(--tx)}
+.legend{font-size:17px;color:var(--mut)}.legend b{color:var(--tx)}
 .sum{font-size:16px;margin:6px 0}.sum b{color:var(--red)}
 .fab{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px}
-.fab button{font-size:15px;border:0;border-radius:99px;padding:10px 14px;background:var(--gold);color:#2a1a0e;font-weight:800;box-shadow:0 4px 14px #0008}
+.fab button{font-size:17px;border:0;border-radius:99px;padding:10px 14px;background:var(--gold);color:#2a1a0e;font-weight:800;box-shadow:0 4px 14px #0008}
 .fab button.g{background:var(--card2);color:var(--tx);border:1px solid var(--line)}
 .song h3 small{color:var(--mut);font-weight:400;font-size:14px}.song.gone{opacity:.35}
 .ag a{display:grid;grid-template-columns:52px 1fr;gap:2px 10px;padding:7px 6px;border-bottom:1px solid #ffffff12;color:var(--tx);text-decoration:none;border-radius:8px}
-.ag a b{color:var(--gold);font-variant-numeric:tabular-nums}.ag a span small{display:block;color:var(--mut);font-size:14px}
+.ag a b{color:var(--gold);font-variant-numeric:tabular-nums}.ag a span small{display:block;color:var(--mut);font-size:16px}
 .ag a.run span{font-weight:800}.ag a.on{background:#f2c15f;color:#2a1a0e}.ag a.on b,.ag a.on small{color:#2a1a0e}.ag a.past{opacity:.45}
 .sig{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:17px}.sig b{color:var(--gold)}
 </style>
@@ -247,7 +247,7 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 </section>
 </main>
 
-<div class="fab"><button class="g" id="wake">螢幕常亮</button><button id="go">跳到現在</button></div>
+<div class="fab"><button class="g" id="fs">字：大</button><button class="g" id="wake">常亮</button><button id="go">跳到現在</button></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -378,10 +378,14 @@ function push(col,id,data){if(!db)return;db.child(col+"/"+id).set({...data,at:Da
   }).catch(()=>syncMsg("off","匿名登入失敗：請確認 Firebase 已開啟匿名登入"));
 })();
 
+const FS=[["大",1.15],["特大",1.35],["標準",1]];let fi=0;
+try{fi=+localStorage.getItem("emcee115fs")||0}catch(e){}
+function setFs(){const z=FS[fi%3];document.body.style.zoom=z[1];$("fs").textContent="字："+z[0];try{localStorage.setItem("emcee115fs",fi%3)}catch(e){}}
+$("fs").onclick=()=>{fi=(fi+1)%3;setFs()};setFs();
 let lock=null;
-$("wake").onclick=async e=>{try{if(lock){await lock.release();lock=null;e.target.textContent="螢幕常亮";return}
+$("wake").onclick=async e=>{try{if(lock){await lock.release();lock=null;e.target.textContent="常亮";return}
   lock=await navigator.wakeLock.request("screen");e.target.textContent="✓ 常亮中";
-  lock.addEventListener("release",()=>{lock=null;e.target.textContent="螢幕常亮"})}catch(err){e.target.textContent="此瀏覽器不支援"}};
+  lock.addEventListener("release",()=>{lock=null;e.target.textContent="常亮"})}catch(err){e.target.textContent="不支援"}};
 }
 </script>
 </body>
