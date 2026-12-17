@@ -40,7 +40,7 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 .prize .box{flex:0 0 26px;height:26px;border-radius:7px;border:2px solid var(--mut)}
 .prize li.done{opacity:.4;text-decoration:line-through}.prize li.done .box{background:var(--ok);border-color:var(--ok)}
 .prize .who{flex:1}.prize .what{color:var(--gold);font-weight:700;white-space:nowrap}
-.prize li.big .what{color:var(--red)}
+.prize li.k0 .what{color:#9fd8ff}.prize li.k2 .what,.prize li.big .what{color:var(--red)}
 .prize .gone{display:block;font-size:14px;color:var(--red);text-decoration:none}
 .prize li.run{cursor:default;background:#6fcf9718;color:var(--ok);font-size:15px;font-weight:700;justify-content:center}
 .cnt{font-size:17px;color:var(--mut);font-weight:400;margin-left:auto}
@@ -49,6 +49,11 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 .att button small{color:var(--mut);font-size:14px;margin-left:3px}
 .att button.y{border-color:var(--ok);background:#6fcf9726}.att button.y::before{content:"✓ ";color:var(--ok);font-weight:800}
 .att button.n{border-color:var(--red);background:#e8584a33;text-decoration:line-through}.att button.n::before{content:"✗ ";color:var(--red);font-weight:800;text-decoration:none;display:inline-block}
+.ckbar{position:sticky;top:0;background:var(--card2);padding:6px 0;z-index:2}
+#q{width:100%;font:inherit;font-size:20px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#00000040;color:var(--tx)}
+.att button.hide{display:none}
+body.ck header nav,body.ck #go,body.ck main>section:not(#att),body.ck #att details{display:none}
+body.ck .ckbar{top:0}
 .legend{font-size:17px;color:var(--mut)}.legend b{color:var(--tx)}
 .sum{font-size:16px;margin:6px 0}.sum b{color:var(--red)}
 .fab{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));display:flex;gap:8px}
@@ -81,6 +86,7 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 
 <section id="att" data-s="17:00" data-e="18:30">
   <h2>到場核對 <span class="t">18:00–18:30 報到時</span></h2>
+  <div class="ckbar"><input id="q" type="search" placeholder="輸入姓名搜尋" autocomplete="off"><p class="sum" id="attsum"></p></div>
   <p class="legend">點名字切換：<b>未確認</b> → <span style="color:var(--ok)">✓ 到了</span> → <span style="color:var(--red)">✗ 沒來</span>。兩支手機會同步。</p>
   <div class="warn alert" id="attWarn"></div>
   <h3>致詞與抽獎長官</h3><p class="tip">院長和執行官會一起來或一起不來；吳副院長、陳局長、林校長確定不來。</p><div class="att" data-g="vip"></div>
@@ -180,9 +186,9 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 
 <section id="d3" data-s="19:42" data-e="20:10">
   <h2>Run 3 <span class="t">19:42–20:10</span><span class="cnt" data-c="d3"></span></h2>
-  <p>抽獎人：<span class="who-draw">陳思州主任</span>　順位 23–49，每包 2,000 元</p>
+  <p>抽獎人：<span class="who-draw">陳思州主任</span>　順位 23–49，全部是小紅包</p>
   <div class="warn alert" data-ifgone="陳思州">陳主任沒來：改請王永志副主任抽，備案胡主任。</div>
-  <div class="say">Run 3，現金獎來了！有請<b>陳思州主任</b>為我們抽出 27 包紅包，每包 <b>2,000 元</b>！<br>主任，我們一次抽 5 位！</div>
+  <div class="say">Run 3，現金獎來了！有請<b>陳思州主任</b>為我們抽出 <b>27 包紅包</b>！<br>主任，我們一次抽 5 位！</div>
   <p class="tip"><b>一次抽 5 張再一起唸</b>，27 包只有 28 分鐘，一次抽 5 張才來得及。</p>
   <div class="say"><small>第 46 順位抽完、換第二箱時</small>恭喜！第一箱已經抽完，<b>在座每一位同仁都有獎了</b>！<br>接下來換第二箱，<b>只有今晚到場的同仁才有機會</b>，中過的人還可以再中一次！</div>
   <p class="tip">尚妤把第二箱準備好、泓瑋拿到台前，才唸上面這段。</p>
@@ -199,7 +205,7 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
   <h2>Run 4 <span class="last4"></span> <span class="t">20:15–20:27</span><span class="cnt" data-c="d4"></span></h2>
   <p>抽獎人：<span class="who-draw">林錦生副院長</span>　順位 <span class="r4range">50–60</span></p>
   <div class="warn alert" data-ifgone="蔡宜廷">院長沒來 → 只有 4 輪：第 61、62 順位併入這一輪，由林副院長一路抽到最後。最後兩包前加一句：「最後壓軸，<b>特！別！大！獎！</b>大家一起倒數——5、4、3、2、1！」</div>
-  <div class="say">Run 4，<span class="r4say">倒數第二輪</span>！有請<b>林錦生副院長</b>為我們抽出 <b class="r4n">11</b> 個獎項，最後是 <b>5,000 元</b>大獎！</div>
+  <div class="say">Run 4，<span class="r4say">倒數第二輪</span>！有請<b>林錦生副院長</b>為我們抽出 <b class="r4n">11</b> 個獎項，最後是<b>壓軸大紅包</b>！</div>
   <div class="warn alert" data-ifgone="林錦生">副院長沒來：改請王永志副主任代抽，並說「感謝林副院長贊助」。</div>
   <p class="tip">院長有來的話，慶銓這時準備引導院長。</p>
   <ul class="prize" data-r="d4"></ul>
@@ -214,15 +220,15 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 <section id="d5" data-s="20:32" data-e="20:38">
   <h2>Run 5 壓軸 <span class="t">20:32 準時</span><span class="cnt" data-c="d5"></span></h2>
   <div class="warn">前面超時就縮短歌唱，<b>20:32 一定先抽壓軸</b>。</div>
-  <p>抽獎人：<span class="who-draw">蔡宜廷院長</span>　順位 61–62，各 5,000 元</p>
+  <p>抽獎人：<span class="who-draw">蔡宜廷院長</span>　順位 61–62，壓軸大紅包</p>
   <div class="warn alert" data-ifgone="蔡宜廷">院長沒來：壓軸改請<b>林副院長</b>親自抽（他也是贊助人）；副院長也沒來，就改請陳主任。</div>
-  <div class="say">今晚壓軸的——<b>特！別！大！獎！</b><br>感謝林錦生副院長贊助，兩包 <b>5,000 元</b>！有請<b>蔡院長</b>為我們揭曉！<br>大家一起倒數——<b>5、4、3、2、1！</b><br>恭喜……（停兩秒）……<b>○○單位的——○○○！</b></div>
+  <div class="say">今晚壓軸的——<b>特！別！大！獎！</b><br>感謝林錦生副院長贊助，兩包<b>壓軸大紅包</b>！有請<b>蔡院長</b>為我們揭曉！<br>大家一起倒數——<b>5、4、3、2、1！</b><br>恭喜……（停兩秒）……<b>○○單位的——○○○！</b></div>
   <ul class="prize" data-r="d5"></ul>
 </section>
 
 <section id="host" data-s="20:38" data-e="20:43">
   <h2>主持人獎 <span class="t">20:38–20:43</span></h2>
-  <p>頒獎人：<span class="who-draw">陳思州主任</span>　兩份，各 2,000 元</p>
+  <p>頒獎人：<span class="who-draw">陳思州主任</span>　兩份小紅包</p>
   <p class="tip">這段領獎的是您和泓瑋，請先講好由誰接麥克風。</p>
   <div class="say">謝謝陳主任！今晚也謝謝所有幕後同仁，大家辛苦了！</div>
 </section>
@@ -257,31 +263,32 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 <script>
 {
 const PZ=[
-["d1","廖文翊 急診部主任","夏慕尼禮券2張"],["d1","張煦婕 護理部副主任","陶瓷保溫杯"],["d1","鍾欣怡 教學型醫事人員","王品卡2000"],
-["d1","張智凱 醫事人員","原燒卡2000"],["d1","楊雲翔 政戰部主任","夜燈循環扇"],["d1","楊雲翔 政戰部主任","腰背按摩器"],
+["d1","廖文翊 急診部主任","夏慕尼禮券2張"],["d1","張煦婕 護理部副主任","陶瓷保溫杯"],["d1","鍾欣怡 教學型醫事人員","王品卡"],
+["d1","張智凱 醫事人員","原燒卡"],["d1","楊雲翔 政戰部主任","夜燈循環扇"],["d1","楊雲翔 政戰部主任","腰背按摩器"],
 ["d1","楊雲翔 政戰部主任","空氣清淨機"],["d1","楊雲翔 政戰部主任","iPhone minipod"],["d1","王德勳 主治醫師","美福禮券2張"],
-["d1","安又勤 主治醫師","1,000"],["d1","張鈺鑫 中醫部主任","1,000"],
-["d2","林啟康 婦產部主任","2,000","林啟康"],["d2","陳田育 實證中心主任","2,000","陳田育"],["d2","徐永吉 主治醫師","2,000","徐永吉"],
-["d2","林信仲 主治醫師","2,000","林信仲"],["d2","葉爵榮 專責醫事人員","2,000","葉爵榮"],["d2","莊蕙婉 教學型醫事人員","2,000","莊蕙婉"],
-["d2","潘雪幸 護理部主任","萬能小鍋","潘雪幸"],["d2","林冠勳 主治醫師","2,000","林冠勳"],["d2","江宗達 主治醫師","2,000","江宗達"],
-["d2","陳玉紛 教學型醫事人員","2,000","陳玉紛"],["d2","陳岳君 醫管處科長","2,000","陳岳君"],
-["d3","李岳 主治醫師","2,000"],["d3","施任達 主治醫師","2,000"],["d3","許燿東 OSCE中心主任","2,000"],["d3","戴明燊 內科部主任","2,000"],
-["d3","戴明燊 內科部主任","2,000"],["d3","林建銘 小兒部主任","2,000"],["d3","王志嘉 師培科主任","2,000"],["d3","黃莊彥 主治醫師","2,000"],
-["d3","黎亞綺 主治醫師","2,000"],["d3","謝珊珊 專責醫事人員","2,000"],["d3","謝珊珊 專責醫事人員","2,000"],["d3","謝珊珊 專責醫事人員","2,000"],
-["d3","林文斾 專責醫事人員","2,000"],["d3","趙正宜 專責醫事人員","2,000"],["d3","趙正宜 專責醫事人員","2,000"],["d3","吳崔芸瑄 教學型醫事人員","2,000"],
-["d3","王心宜 教學型醫事人員","2,000"],["d3","陳宏梅 教學型醫事人員","2,000"],["d3","蔡育倫 教學型醫事人員","2,000"],["d3","劉怡君 總安處處長","2,000"],
-["d3","劉怡君 總安處處長","2,000"],["d3","劉怡君 總安處處長","2,000"],["d3","侯艾汝 北投分院","2,000"],["d3","陳思州 教學部主任","2,000"],
-["d3","陳思州 教學部主任","2,000"],["d3","陳思州 教學部主任","2,000"],["d3","陳思州 教學部主任","2,000"],
-["d4","張勳安 醫研部主任","2,500"],["d4","張勳安 醫研部主任","2,500"],["d4","黃才旺 外科部主任","3,000"],["d4","張浩銘 主治醫師","3,000"],
-["d4","林錦生 教學副院長","2,000"],["d4","林錦生 教學副院長","2,000"],["d4","林錦生 教學副院長","2,000"],["d4","林錦生 教學副院長","2,000"],
-["d4","林錦生 教學副院長","2,000"],["d4","林錦生 教學副院長","5,000",0,1],["d4","林錦生 教學副院長","5,000",0,1],
-["d5","林錦生 教學副院長（院長抽）","5,000",0,1],["d5","林錦生 教學副院長（院長抽）","5,000",0,1]];
+["d1","安又勤 主治醫師","小紅包"],["d1","張鈺鑫 中醫部主任","小紅包"],
+["d2","林啟康 婦產部主任","小紅包","林啟康"],["d2","陳田育 實證中心主任","小紅包","陳田育"],["d2","徐永吉 主治醫師","小紅包","徐永吉"],
+["d2","林信仲 主治醫師","小紅包","林信仲"],["d2","葉爵榮 專責醫事人員","小紅包","葉爵榮"],["d2","莊蕙婉 教學型醫事人員","小紅包","莊蕙婉"],
+["d2","潘雪幸 護理部主任","萬能小鍋","潘雪幸"],["d2","林冠勳 主治醫師","小紅包","林冠勳"],["d2","江宗達 主治醫師","小紅包","江宗達"],
+["d2","陳玉紛 教學型醫事人員","小紅包","陳玉紛"],["d2","陳岳君 醫管處科長","小紅包","陳岳君"],
+["d3","李岳 主治醫師","小紅包"],["d3","施任達 主治醫師","小紅包"],["d3","許燿東 OSCE中心主任","小紅包"],["d3","戴明燊 內科部主任","小紅包"],
+["d3","戴明燊 內科部主任","小紅包"],["d3","林建銘 小兒部主任","小紅包"],["d3","王志嘉 師培科主任","小紅包"],["d3","黃莊彥 主治醫師","小紅包"],
+["d3","黎亞綺 主治醫師","小紅包"],["d3","謝珊珊 專責醫事人員","小紅包"],["d3","謝珊珊 專責醫事人員","小紅包"],["d3","謝珊珊 專責醫事人員","小紅包"],
+["d3","林文斾 專責醫事人員","小紅包"],["d3","趙正宜 專責醫事人員","小紅包"],["d3","趙正宜 專責醫事人員","小紅包"],["d3","吳崔芸瑄 教學型醫事人員","小紅包"],
+["d3","王心宜 教學型醫事人員","小紅包"],["d3","陳宏梅 教學型醫事人員","小紅包"],["d3","蔡育倫 教學型醫事人員","小紅包"],["d3","劉怡君 總安處處長","小紅包"],
+["d3","劉怡君 總安處處長","小紅包"],["d3","劉怡君 總安處處長","小紅包"],["d3","侯艾汝 北投分院","小紅包"],["d3","陳思州 教學部主任","小紅包"],
+["d3","陳思州 教學部主任","小紅包"],["d3","陳思州 教學部主任","小紅包"],["d3","陳思州 教學部主任","小紅包"],
+["d4","張勳安 醫研部主任","大紅包"],["d4","張勳安 醫研部主任","大紅包"],["d4","黃才旺 外科部主任","大紅包"],["d4","張浩銘 主治醫師","大紅包"],
+["d4","林錦生 教學副院長","小紅包"],["d4","林錦生 教學副院長","小紅包"],["d4","林錦生 教學副院長","小紅包"],["d4","林錦生 教學副院長","小紅包"],
+["d4","林錦生 教學副院長","小紅包"],["d4","林錦生 教學副院長","壓軸大紅包",0,1],["d4","林錦生 教學副院長","壓軸大紅包",0,1],
+["d5","林錦生 教學副院長（院長抽）","壓軸大紅包",0,1],["d5","林錦生 教學副院長（院長抽）","壓軸大紅包",0,1]];
 const AT={
  vip:[["蔡宜廷","院長"],["王毓淇","執行官"],["林錦生","約19:30到"],["陳思州","教學部主任"],["王永志","教學部副主任"],["胡嘉仁","備案"]],
  self:[["林啟康","婦產部"],["陳田育","實證中心"],["徐永吉","擬真中心"],["林信仲","主治"],["葉爵榮","專責"],["莊蕙婉","醫事"],["潘雪幸","護理部"],["林冠勳","主治"],["江宗達","主治"],["陳玉紛","醫事"],["陳岳君","醫管處"]],
  other:[["郭俸志","副系主任"],["蔡遠明","副系主任"],["王蔚芸","護理部"],["蕭鵬卿","護理部"],["林文裕","醫教科"],["許燿東","OSCE"],["林鴻哲","醫事教學科"],["張耀文","主治"],["張山岳","主治"],["鄭皓文","一般醫學科"],["曹昌煇","醫研部"]],
  run2:["王秦浩","王康沛","王筑敬","王藝縈","申喬","白育丞","石婷婷","江邦誠","何宜芬","吳芊逸","李俊何","周珉","林煒哲","林嘉涓","邱瓊玉","洪郁棻","張吟綺","莊宛芝","許毓廷","郭世銘","陳仕凡","陳尚妤","陳怡均","陳泓瑋","陳雅彤","陳慶銓","黃聖雯","萬琇文","趙威","潘貞蒨","蔡宛君","蔡欣璇","賴亭穎","戴如君","謝任翔","蔣凱文"].map(n=>[n,""])
 };
+function lab(v){if(/^[\d,]+$/.test(v)){const n=+v.replace(/,/g,"");return n>=5000?"壓軸大紅包":n>=2500?"大紅包":"小紅包"}return v.replace(/\d{3,}元?/g,"")}
 const K="emcee115v2";let st={p:{},a:{}};
 try{const o=JSON.parse(localStorage.getItem(K)||"{}");st.p=o.p||{};st.a=o.a||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
@@ -295,7 +302,7 @@ PZ.forEach((p,i)=>{
   if(no===47){const r=document.createElement("li");r.className="run";r.textContent="第一箱抽完（46 人全員有獎）→ 換第二箱，只放今晚有來的人";ul.appendChild(r)}
   const li=document.createElement("li");li.id="p"+no;if(p[4])li.classList.add("big");
   li.innerHTML='<span class="no">'+no+'</span><span class="box"></span><span class="who"></span><span class="what"></span>';
-  li.querySelector(".who").textContent=p[1];li.querySelector(".what").textContent=p[2];
+  li.querySelector(".who").textContent=p[1];const L=lab(p[2]);li.querySelector(".what").textContent=L;li.classList.add(L==="小紅包"?"k1":L==="獎品"||!/紅包/.test(L)?"k0":"k2");
   if(p[3]){const g=document.createElement("span");g.className="gone";li.querySelector(".who").appendChild(g)}
   li.onclick=()=>{st.p[no]=!st.p[no];paint();save();push("drawn","p"+no,{done:!!st.p[no]})};
   ul.appendChild(li)});
@@ -328,10 +335,14 @@ function paint(){
   document.querySelectorAll(".song[data-who]").forEach(e=>e.classList.toggle("gone",gone(e.dataset.who)));
   const miss=Object.values(AT).flat().filter(([n])=>gone(n)).map(([n])=>n);
   const w=$("attWarn");w.classList.toggle("show",miss.length>0);w.textContent="沒來："+miss.join("、");
+  const all=Object.values(AT).flat(),ny=all.filter(([n])=>st.a[aKey(n)]==="y").length,nn=all.filter(([n])=>gone(n)).length;
+  $("attsum").innerHTML="共 "+all.length+" 人｜<span style='color:var(--ok)'>到了 "+ny+"</span>｜<b>沒來 "+nn+"</b>｜未確認 "+(all.length-ny-nn);
   const r2=AT.run2.filter(([n])=>gone(n)).length;
   $("run2sum").innerHTML="RUN2 共 "+AT.run2.length+" 人，<b>沒來 "+r2+" 人</b>";
 }
 paint();
+$("q").addEventListener("input",()=>{const q=$("q").value.trim();document.querySelectorAll(".att button").forEach(b=>b.classList.toggle("hide",!!q&&!b.dataset.n.includes(q)))});
+if(location.hash==="#checkin"){document.body.classList.add("ck");document.querySelector("#att h2").firstChild.textContent="報到核對 "}
 
 /* clock */
 const secs=[...document.querySelectorAll("section[data-s]")];
