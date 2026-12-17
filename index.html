@@ -342,7 +342,8 @@ function paint(){
 }
 paint();
 $("q").addEventListener("input",()=>{const q=$("q").value.trim();document.querySelectorAll(".att button").forEach(b=>b.classList.toggle("hide",!!q&&!b.dataset.n.includes(q)))});
-if(location.hash==="#checkin"){document.body.classList.add("ck");document.querySelector("#att h2").firstChild.textContent="報到核對 "}
+function ckMode(){const on=location.hash==="#checkin";document.body.classList.toggle("ck",on);document.querySelector("#att h2").firstChild.textContent=on?"報到核對 ":"到場核對 ";if(on)scrollTo(0,0)}
+ckMode();addEventListener("hashchange",ckMode);
 
 /* clock */
 const secs=[...document.querySelectorAll("section[data-s]")];
@@ -383,7 +384,7 @@ function push(col,id,data){if(!db)return;db.child(col+"/"+id).set({...data,at:Da
   try{firebase.initializeApp(FIREBASE_CONFIG)}catch(e){syncMsg("off","Firebase 設定有誤");return}
   firebase.auth().signInAnonymously().then(()=>{
     db=firebase.database().ref("emcee115");
-    firebase.database().ref(".info/connected").on("value",s=>s.val()?syncMsg("on","已同步：兩支手機會互相更新"):syncMsg("off","連線中斷：恢復後會自動補上"));
+    let was=false;firebase.database().ref(".info/connected").on("value",s=>{if(s.val()){was=true;syncMsg("on","已同步：兩支手機會互相更新")}else if(was)syncMsg("off","連線中斷：恢復後會自動補上")});
     db.child("drawn").on("value",s=>{const v=s.val()||{};for(const k in v){const m=/^p(\d+)$/.exec(k);if(m)st.p[m[1]]=!!v[k].done}paint();save()},()=>syncMsg("off","讀取失敗：請檢查資料庫規則"));
     db.child("att").on("value",s=>{const v=s.val()||{};for(const k in v)st.a[k]=v[k].v||"";paint();save()},()=>syncMsg("off","讀取失敗：請檢查資料庫規則"));
   }).catch(()=>syncMsg("off","匿名登入失敗：請確認 Firebase 已開啟匿名登入"));
