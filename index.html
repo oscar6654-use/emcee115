@@ -57,7 +57,7 @@ body.pz header nav,body.pz #go,body.pz main>section:not(.prz),body.pz .prz .say,
 .att button.n{border-color:var(--red);background:#e8584a33;text-decoration:line-through}.att button.n::before{content:"✗ ";color:var(--red);font-weight:800;text-decoration:none;display:inline-block}
 .ckbar{position:sticky;top:0;background:var(--card2);padding:6px 0;z-index:2}
 #q{width:100%;font:inherit;font-size:20px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#00000040;color:var(--tx)}
-.att button.hide{display:none}
+.att button.hide{display:none}.att .uh{flex-basis:100%;color:var(--gold);font-size:16px;font-weight:700;margin-top:6px}
 body.ck header nav,body.ck #go,body.ck main>section:not(#att),body.ck #att details{display:none}
 body.ck .ckbar{top:0}
 .legend{font-size:17px;color:var(--mut)}.legend b{color:var(--tx)}
@@ -241,8 +241,8 @@ body.ck .ckbar{top:0}
 
 <section id="close" data-s="20:43" data-e="21:10">
   <h2>機動時間＋結語 <span class="t">20:43–21:00</span></h2>
-  <p class="tip">20:43–20:52 機動：時間正常就排 1 首歌；延誤就先把抽獎和領獎登記做完。</p>
-  <div class="say"><small>20:52 結語</small>歡樂的時光總是過得特別快！感謝<b>院長</b>、各位長官、師長的支持，也謝謝每一位同仁這一年的辛苦！<br><b>還沒領獎的同仁，請到登記桌找尚妤；伴手禮在門口簽到桌。</b><br>祝大家新的一年平安健康、福氣滿滿——我們明年見！</div>
+  <p class="tip">20:43–20:52 機動：時間正常就排 1 首歌。來不及抽完的獎項，帶回<b>組務會議</b>再抽，現場不用另外登記領獎。</p>
+  <div class="say"><small>20:52 結語</small>歡樂的時光總是過得特別快！感謝<b>院長</b>、各位長官、師長的支持，也謝謝每一位同仁這一年的辛苦！<br><b>桌上的伴手禮，請大家記得帶走喔！</b><br>祝大家新的一年平安健康、福氣滿滿——我們明年見！</div>
   <p class="tip">21:00 送客：胡主任、白首參在門口恭送長官。</p>
 </section>
 
@@ -295,14 +295,16 @@ const AT={
  run2:["王秦浩","王康沛","王筑敬","王藝縈","申喬","白育丞","石婷婷","江邦誠","何宜芬","吳芊逸","李俊何","周珉","林煒哲","林嘉涓","邱瓊玉","洪郁棻","張吟綺","莊宛芝","許毓廷","郭世銘","陳仕凡","陳尚妤","陳怡均","陳泓瑋","陳雅彤","陳慶銓","黃聖雯","萬琇文","趙威","潘貞蒨","蔡宛君","蔡欣璇","賴亭穎","戴如君","謝任翔","蔣凱文"].map(n=>[n,""])
 };
 function lab(v){if(/^[\d,]+$/.test(v)){const n=+v.replace(/,/g,"");return n>=5000?"壓軸大紅包":n>=2500?"大紅包":"小紅包"}return v.replace(/\d{3,}元?/g,"")}
+const UNITS=[["醫學系", ["郭世銘", "陳美智", "何宜芬", "張吟綺", "王筑敬", "賴亭穎", "蔡欣璇", "黃彥碩", "蔣凱文", "黃聖雯", "陳泓瑋"]], ["小辦", ["申喬", "周珉", "石婷婷", "王藝縈", "陳怡均", "陳仕凡", "林嘉涓"]], ["OSCE", ["戴如君", "蔡宛君", "莊宛芝", "江邦誠", "洪郁棻"]], ["急診室", ["王秦浩"]], ["圖書館", ["張格成(請假)", "許惠娟", "騫心怡(請假)", "黃鳳嬌(請假)"]], ["醫藝館", ["許毓廷", "趙威"]], ["大辦", ["林文心(請假)", "林美華(請假)", "洪仁輝(請假)", "駱秀珍(請假)", "王康沛", "白育丞", "吳芊逸", "李俊何", "林煒哲", "邱瓊玉", "陳尚妤", "陳雅彤", "陳慶銓", "萬琇文", "潘貞蒨", "謝任翔"]]];const UNIT={};UNITS.forEach(([u,l])=>l.forEach(n=>UNIT[n]=u));
 const BOX1=["林文心(請假)", "林美華(請假)", "洪仁輝(請假)", "張格成(請假)", "黃鳳嬌(請假)", "駱秀珍(請假)", "騫心怡(請假)", "王秦浩", "王康沛", "王筑敬", "王藝縈", "申喬", "白育丞", "石婷婷", "江邦誠", "何宜芬", "吳芊逸", "李俊何", "周珉", "林煒哲", "林嘉涓", "邱瓊玉", "洪郁棻", "張吟綺", "莊宛芝", "許惠娟", "許毓廷", "郭世銘", "陳仕凡", "陳尚妤", "陳怡均", "陳泓瑋", "陳美智", "陳雅彤", "陳慶銓", "黃彥碩", "黃聖雯", "萬琇文", "趙威", "潘貞蒨", "蔡宛君", "蔡欣璇", "賴亭穎", "戴如君", "蔣凱文", "謝任翔"];
 function setW(no,v){st.w[no]=v;push("win","p"+no,{n:v});if(v&&!st.p[no]){st.p[no]=true;push("drawn","p"+no,{done:true})}paint();save()}
 function fillSel(no,sel){if(document.activeElement===sel)return;const b1=no<=46,cur=(st.w[no]||"").split("｜")[0];
   const box=b1?BOX1:AT.run2.map(x=>x[0]).filter(n=>!gone(n)||n===cur);
   const used=new Set();for(const k in st.w){const v=(st.w[k]||"").split("｜")[0];if(v&&+k!==no&&((+k<=46)===b1))used.add(v)}
-  let h='<option value="">— 選擇得獎人 —</option>';
-  box.forEach(n=>{const u=used.has(n),t=n+(u?(b1?"（已抽過）":"（已中過）"):"");h+='<option'+(b1&&u?' disabled':'')+'>'+t+'</option>'});
-  sel.innerHTML=h;[...sel.options].forEach(o=>{o.value=o.value?o.textContent.replace(/（已抽過）|（已中過）/,""):""});sel.value=cur}
+  let h='<option value="">— 選擇得獎人 —</option>';const inBox=new Set(box);
+  UNITS.forEach(([u,l])=>{const ns=l.filter(n=>inBox.has(n));if(!ns.length)return;h+='<optgroup label="'+u+'">';
+    ns.forEach(n=>{const x=used.has(n);h+='<option value="'+n+'"'+(b1&&x?' disabled':'')+'>'+n+(x?(b1?"（已抽過）":"（已中過）"):"")+'</option>'});h+='</optgroup>'});
+  sel.innerHTML=h;sel.value=cur}
 const K="emcee115v2";let st={p:{},a:{},w:{}};
 try{const o=JSON.parse(localStorage.getItem(K)||"{}");st.p=o.p||{};st.a=o.a||{};st.w=o.w||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
@@ -326,7 +328,8 @@ PZ.forEach((p,i)=>{
 
 /* attendance */
 for(const g in AT){const box=document.querySelector('[data-g="'+g+'"]');
-  AT[g].forEach(([n,u])=>{const b=document.createElement("button");b.type="button";b.dataset.n=n;b.id=aKey(n);
+  const list=g==="run2"?UNITS.flatMap(([un,l])=>l.filter(n=>AT.run2.some(x=>x[0]===n)).map((n,i)=>[n,"",i?"":un])):AT[g];
+  list.forEach(([n,u,hd])=>{if(hd){const h=document.createElement("div");h.className="uh";h.textContent=hd;box.appendChild(h)}const b=document.createElement("button");b.type="button";b.dataset.n=n;b.id=aKey(n);
     b.textContent=n;if(u){const s=document.createElement("small");s.textContent=u;b.appendChild(s)}
     b.onclick=()=>{const k=aKey(n),v=st.a[k];st.a[k]=!v?"y":v==="y"?"n":"";paint();save();push("att",k,{v:st.a[k]})};
     box.appendChild(b)})}
@@ -340,7 +343,7 @@ function paint(){
   document.querySelector(".r4n").textContent=g5?"13":"11";
   document.querySelector(".r4range").textContent=g5?"50–62":"50–60";
   document.querySelector(".last4").textContent=g5?"（最後一輪）":"";
-  PZ.forEach((p,i)=>{const no=i+1,li=$("p"+no),w=st.w[no]||"",nm=w.split("｜")[0],pr=w.includes("｜代領");li.classList.toggle("done",!!st.p[no]);li.dataset.w=nm?"→ "+nm+(pr?"（代領）":""):"";fillSel(no,li.querySelector(".win"));li.querySelector(".px").classList.toggle("on",pr);
+  PZ.forEach((p,i)=>{const no=i+1,li=$("p"+no),w=st.w[no]||"",nm=w.split("｜")[0],pr=w.includes("｜代領");li.classList.toggle("done",!!st.p[no]);li.dataset.w=nm?"→ "+(UNIT[nm]?UNIT[nm]+"，":"")+nm+(pr?"（代領）":""):"";fillSel(no,li.querySelector(".win"));li.querySelector(".px").classList.toggle("on",pr);
     if(p[3])li.querySelector(".gone").textContent=gone(p[3])?"師長沒到 → 改請胡主任代抽":""});
   ["d1","d2","d3","d4","d5"].forEach(r=>{const all=[...document.querySelectorAll('[data-r="'+r+'"] li:not(.run)')];
     document.querySelector('[data-c="'+r+'"]').textContent="已抽 "+all.filter(li=>li.classList.contains("done")).length+"／"+all.length});
@@ -382,7 +385,7 @@ const AG=[["17:00","到場彩排","與 KTV 廠商對流程、試麥克風","att"
  ["19:42","Run 3","陳思州主任｜第 23–49 順位，抽完第 46 順位換第二箱",'d3',1],["20:10","中場歌唱","〈明天會更好〉大合唱","s3"],
  ["20:15","Run 4","林錦生副院長｜第 50–60 順位",'d4',1],["20:27","中場歌唱","〈凡人歌〉；引導院長準備","s4"],
  ["20:32","Run 5 壓軸","蔡院長｜第 61–62 順位（院長沒來就併入 Run 4）",'d5',1],["20:38","主持人獎","陳主任頒發","host"],
- ["20:43","機動時間","延誤時先完成抽獎","close"],["20:52","結語","提醒領獎、伴手禮","close"],["21:00","送客","胡主任、白首參門口恭送","close"]];
+ ["20:43","機動時間","沒抽完的帶回組務會議","close"],["20:52","結語","提醒帶走桌上伴手禮","close"],["21:00","送客","胡主任、白首參門口恭送","close"]];
 $("ag").className="ag";
 $("ag").innerHTML=AG.map(r=>'<a href="#'+r[3]+'" data-t="'+r[0]+'"'+(r[4]?' class="run"':'')+'><b>'+r[0]+'</b><span>'+r[1]+'<small>'+r[2]+'</small></span></a>').join("");
 function agPaint(){const d=new Date(),m=d.getHours()*60+d.getMinutes(),rows=[...document.querySelectorAll(".ag a")];
