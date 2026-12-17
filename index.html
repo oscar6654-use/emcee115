@@ -38,11 +38,15 @@ ul{margin:6px 0;padding-left:1.2em}li{margin:3px 0}
 .prize li:active{background:#ffffff10}
 .prize .no{flex:0 0 34px;font-weight:800;color:var(--mut);font-variant-numeric:tabular-nums;text-align:right}
 .prize .box{flex:0 0 26px;height:26px;border-radius:7px;border:2px solid var(--mut)}
-.prize li.done{opacity:.4;text-decoration:line-through}.prize li.done .box{background:var(--ok);border-color:var(--ok)}
+.prize li.done .who,.prize li.done .what,.prize li.done .no{opacity:.45;text-decoration:line-through}.prize li.done .box{background:var(--ok);border-color:var(--ok)}
 .prize .who{flex:1}.prize .what{color:var(--gold);font-weight:700;white-space:nowrap}
 .prize li.k0 .what{color:#9fd8ff}.prize li.k2 .what,.prize li.big .what{color:var(--red)}
 .prize .gone{display:block;font-size:14px;color:var(--red);text-decoration:none}
 .prize li.run{cursor:default;background:#6fcf9718;color:var(--ok);font-size:15px;font-weight:700;justify-content:center}
+.prize li{flex-wrap:wrap}.prize li[data-w]:not([data-w=""])::after{content:attr(data-w);flex-basis:100%;padding-left:70px;color:var(--ok);font-weight:700;text-decoration:none}
+.prize .win{display:none;flex-basis:100%;margin:6px 0 2px 70px;font:inherit;font-size:19px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#00000040;color:var(--tx)}
+body.pz .prize .win{display:block}body.pz .prize li[data-w]::after{display:none}body.pz .prize li.done{opacity:.55;text-decoration:none}
+body.pz header nav,body.pz #go,body.pz main>section:not(.prz),body.pz .prz .say,body.pz .prz .tip,body.pz .prz .warn:not(.alert){display:none}
 .cnt{font-size:17px;color:var(--mut);font-weight:400;margin-left:auto}
 .att{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0}
 .att button{font:inherit;font-size:19px;border-radius:10px;padding:7px 10px;min-height:40px;background:#00000030;color:var(--tx);border:1px solid var(--line);cursor:pointer}
@@ -155,7 +159,7 @@ body.ck .ckbar{top:0}
   <p class="tip">「朋友」「明天會更好」「凡人歌」適合全場大合唱，冷場時可以拿來救場。</p>
 </section>
 
-<section id="d1" data-s="19:02" data-e="19:16">
+<section class="prz" id="d1" data-s="19:02" data-e="19:16">
   <h2>Run 1 <span class="t">19:02–19:16</span><span class="cnt" data-c="d1"></span></h2>
   <p>抽獎人：<span class="who-draw">胡嘉仁主任</span>　順位 1–11</p>
   <div class="say">摸彩時間到！今晚抽獎一共 <b class="nrun">5</b> 輪，由長官們<b>一路接力抽到最後</b>，請大家一定要留到最後！<br>第一箱 46 位同仁<b>人人有獎</b>，抽到今天請假的同仁，就由同單位的夥伴代領。<br>Run 1，有請教學行政室<b>胡嘉仁主任</b>，為我們抽出 11 份好禮！</div>
@@ -168,7 +172,7 @@ body.ck .ckbar{top:0}
   <p class="tip">請同仁點熱鬧的歌，或請泓瑋先排好的暗樁上台。這段時間 Run 2 的師長準備候場。</p>
 </section>
 
-<section id="d2" data-s="19:21" data-e="19:35">
+<section class="prz" id="d2" data-s="19:21" data-e="19:35">
   <h2>Run 2 <span class="t">19:21–19:35</span><span class="cnt" data-c="d2"></span></h2>
   <p>抽獎人：<span class="who-draw">贊助師長自己抽</span>　順位 12–22</p>
   <div class="say">Run 2！感謝今晚到場的師長慷慨贊助，<b>請贊助的師長親手抽出自己的獎項</b>！<br>感謝 <b>○○主任</b> 贊助，請主任抽出幸運兒，並幫我們唸出名字！</div>
@@ -184,7 +188,7 @@ body.ck .ckbar{top:0}
   <div class="warn alert" data-ifgone="林錦生">副院長沒來：這段改成一般同仁唱一首。他的獎項（第 50–60 順位）改請王副主任代抽，備案胡主任。</div>
 </section>
 
-<section id="d3" data-s="19:42" data-e="20:10">
+<section class="prz" id="d3" data-s="19:42" data-e="20:10">
   <h2>Run 3 <span class="t">19:42–20:10</span><span class="cnt" data-c="d3"></span></h2>
   <p>抽獎人：<span class="who-draw">陳思州主任</span>　順位 23–49，全部是小紅包</p>
   <div class="warn alert" data-ifgone="陳思州">陳主任沒來：改請王永志副主任抽，備案胡主任。</div>
@@ -201,7 +205,7 @@ body.ck .ckbar{top:0}
   <p class="tip">沒人點歌就放大合唱曲；有長官想唱，優先讓長官唱。這段時間請林副院長準備。</p>
 </section>
 
-<section id="d4" data-s="20:15" data-e="20:27">
+<section class="prz" id="d4" data-s="20:15" data-e="20:27">
   <h2>Run 4 <span class="last4"></span> <span class="t">20:15–20:27</span><span class="cnt" data-c="d4"></span></h2>
   <p>抽獎人：<span class="who-draw">林錦生副院長</span>　順位 <span class="r4range">50–60</span></p>
   <div class="warn alert" data-ifgone="蔡宜廷">院長沒來 → 只有 4 輪：第 61、62 順位併入這一輪，由林副院長一路抽到最後。最後兩包前加一句：「最後壓軸，<b>特！別！大！獎！</b>大家一起倒數——5、4、3、2、1！」</div>
@@ -217,7 +221,7 @@ body.ck .ckbar{top:0}
   <p class="tip">唱歌時慶銓引導院長準備上台。院長沒來的話，這首唱完就由林副院長抽最後兩包。</p>
 </section>
 
-<section id="d5" data-s="20:32" data-e="20:38">
+<section class="prz" id="d5" data-s="20:32" data-e="20:38">
   <h2>Run 5 壓軸 <span class="t">20:32 準時</span><span class="cnt" data-c="d5"></span></h2>
   <div class="warn">前面超時就縮短歌唱，<b>20:32 一定先抽壓軸</b>。</div>
   <p>抽獎人：<span class="who-draw">蔡宜廷院長</span>　順位 61–62，壓軸大紅包</p>
@@ -289,8 +293,8 @@ const AT={
  run2:["王秦浩","王康沛","王筑敬","王藝縈","申喬","白育丞","石婷婷","江邦誠","何宜芬","吳芊逸","李俊何","周珉","林煒哲","林嘉涓","邱瓊玉","洪郁棻","張吟綺","莊宛芝","許毓廷","郭世銘","陳仕凡","陳尚妤","陳怡均","陳泓瑋","陳雅彤","陳慶銓","黃聖雯","萬琇文","趙威","潘貞蒨","蔡宛君","蔡欣璇","賴亭穎","戴如君","謝任翔","蔣凱文"].map(n=>[n,""])
 };
 function lab(v){if(/^[\d,]+$/.test(v)){const n=+v.replace(/,/g,"");return n>=5000?"壓軸大紅包":n>=2500?"大紅包":"小紅包"}return v.replace(/\d{3,}元?/g,"")}
-const K="emcee115v2";let st={p:{},a:{}};
-try{const o=JSON.parse(localStorage.getItem(K)||"{}");st.p=o.p||{};st.a=o.a||{}}catch(e){}
+const K="emcee115v2";let st={p:{},a:{},w:{}};
+try{const o=JSON.parse(localStorage.getItem(K)||"{}");st.p=o.p||{};st.a=o.a||{};st.w=o.w||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
 const $=i=>document.getElementById(i);
 const aKey=n=>"a_"+encodeURIComponent(n).replace(/%/g,"");
@@ -301,10 +305,12 @@ PZ.forEach((p,i)=>{
   const no=i+1,ul=document.querySelector('[data-r="'+p[0]+'"]');
   if(no===47){const r=document.createElement("li");r.className="run";r.textContent="第一箱抽完（46 人全員有獎）→ 換第二箱，只放今晚有來的人";ul.appendChild(r)}
   const li=document.createElement("li");li.id="p"+no;if(p[4])li.classList.add("big");
-  li.innerHTML='<span class="no">'+no+'</span><span class="box"></span><span class="who"></span><span class="what"></span>';
+  li.innerHTML='<span class="no">'+no+'</span><span class="box"></span><span class="who"></span><span class="what"></span><input class="win" placeholder="得獎人（代領請註明）" enterkeyhint="done">';
   li.querySelector(".who").textContent=p[1];const L=lab(p[2]);li.querySelector(".what").textContent=L;li.classList.add(L==="小紅包"?"k1":L==="獎品"||!/紅包/.test(L)?"k0":"k2");
   if(p[3]){const g=document.createElement("span");g.className="gone";li.querySelector(".who").appendChild(g)}
-  li.onclick=()=>{st.p[no]=!st.p[no];paint();save();push("drawn","p"+no,{done:!!st.p[no]})};
+  li.onclick=e=>{if(e.target.tagName==="INPUT")return;st.p[no]=!st.p[no];paint();save();push("drawn","p"+no,{done:!!st.p[no]})};
+  const inp=li.querySelector(".win");inp.value=st.w[no]||"";
+  inp.addEventListener("change",()=>{const v=inp.value.trim();st.w[no]=v;push("win","p"+no,{n:v});if(v&&!st.p[no]){st.p[no]=true;push("drawn","p"+no,{done:true})}paint();save()});
   ul.appendChild(li)});
 
 /* attendance */
@@ -323,7 +329,7 @@ function paint(){
   document.querySelector(".r4n").textContent=g5?"13":"11";
   document.querySelector(".r4range").textContent=g5?"50–62":"50–60";
   document.querySelector(".last4").textContent=g5?"（最後一輪）":"";
-  PZ.forEach((p,i)=>{const li=$("p"+(i+1));li.classList.toggle("done",!!st.p[i+1]);
+  PZ.forEach((p,i)=>{const li=$("p"+(i+1)),w=st.w[i+1]||"",inp=li.querySelector(".win");li.classList.toggle("done",!!st.p[i+1]);li.dataset.w=w?"→ "+w:"";if(document.activeElement!==inp)inp.value=w;
     if(p[3])li.querySelector(".gone").textContent=gone(p[3])?"師長沒到 → 改請胡主任代抽":""});
   ["d1","d2","d3","d4","d5"].forEach(r=>{const all=[...document.querySelectorAll('[data-r="'+r+'"] li:not(.run)')];
     document.querySelector('[data-c="'+r+'"]').textContent="已抽 "+all.filter(li=>li.classList.contains("done")).length+"／"+all.length});
@@ -342,7 +348,7 @@ function paint(){
 }
 paint();
 $("q").addEventListener("input",()=>{const q=$("q").value.trim();document.querySelectorAll(".att button").forEach(b=>b.classList.toggle("hide",!!q&&!b.dataset.n.includes(q)))});
-function ckMode(){const on=location.hash==="#checkin";document.body.classList.toggle("ck",on);document.querySelector("#att h2").firstChild.textContent=on?"報到核對 ":"到場核對 ";if(on)scrollTo(0,0)}
+function ckMode(){const on=location.hash==="#checkin";document.body.classList.toggle("pz",location.hash==="#prize");if(location.hash==="#prize")scrollTo(0,0);document.body.classList.toggle("ck",on);document.querySelector("#att h2").firstChild.textContent=on?"報到核對 ":"到場核對 ";if(on)scrollTo(0,0)}
 ckMode();addEventListener("hashchange",ckMode);
 
 /* clock */
@@ -386,6 +392,7 @@ function push(col,id,data){if(!db)return;db.child(col+"/"+id).set({...data,at:Da
     db=firebase.database().ref("emcee115");
     let was=false;firebase.database().ref(".info/connected").on("value",s=>{if(s.val()){was=true;syncMsg("on","已同步：兩支手機會互相更新")}else if(was)syncMsg("off","連線中斷：恢復後會自動補上")});
     db.child("drawn").on("value",s=>{const v=s.val()||{};for(const k in v){const m=/^p(\d+)$/.exec(k);if(m)st.p[m[1]]=!!v[k].done}paint();save()},()=>syncMsg("off","讀取失敗：請檢查資料庫規則"));
+    db.child("win").on("value",s=>{const v=s.val()||{};for(const k in v){const m=/^p(\d+)$/.exec(k);if(m)st.w[m[1]]=v[k].n||""}paint();save()});
     db.child("att").on("value",s=>{const v=s.val()||{};for(const k in v)st.a[k]=v[k].v||"";paint();save()},()=>syncMsg("off","讀取失敗：請檢查資料庫規則"));
   }).catch(()=>syncMsg("off","匿名登入失敗：請確認 Firebase 已開啟匿名登入"));
 })();
